@@ -18,8 +18,8 @@ const JWT_SECRET = process.env.JWT_SECRET || "dev-secret-change-me";
 
 const app = express();
 // Նկարների ֆոլդեր (եթե չկա՝ ստեղծել)
-const uploadDir = path.join(process.cwd(), "uploads");
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir);
+const uploadDir = process.env.VERCEL ? "/tmp/uploads" : path.resolve("uploads");
+fs.mkdirSync(uploadDir, { recursive: true });
 
 // Ինչպես պահել ֆայլը
 const storage = multer.diskStorage({
