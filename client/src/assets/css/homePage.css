@@ -98,7 +98,7 @@ h1, h2, h3 {
     height: 450px;
     /* padding: clamp(36px, 7vw, 90px); */
     background-color: var(--intro);
-    background-image: url(../../assets/logo/IMG_9680.JPG);
+    background-image: url(../../assets/logo/IMG_9680.jpg);
     background-size: cover;
     background-position: 50% 60%;
     background-repeat: no-repeat;
@@ -141,7 +141,7 @@ h1, h2, h3 {
     justify-content: center;
     align-items: flex-end;
     padding-top: 90px;
-    background-image: url(../../assets/logo/IMG_9683.JPG);
+    background-image: url(../../assets/logo/IMG_9683.jpg);
     background-size: cover;
     background-position: 50% 30%;
     background-repeat: no-repeat;
