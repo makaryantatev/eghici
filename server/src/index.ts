@@ -37,8 +37,9 @@ const upload = multer({
 
 // Պահված նկարները հասանելի դարձնել browser-ին
 app.use("/uploads", express.static(uploadDir));
-app.use(cors({ origin: "http://localhost:5173" }));
-app.use(cors());
+app.use(cors({
+  origin: ["http://localhost:5173", "https://eghici-1zyb-chi.vercel.app"],
+}));
 app.use(express.json());
 app.use("/api/auth", authRouter);
 
