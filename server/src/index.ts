@@ -34,7 +34,10 @@ const upload = multer({
 
 
 app.use(cors({
-  origin: ["http://localhost:5173", "https://eghici-1zyb-chi.vercel.app"],
+  origin: [
+    "http://localhost:5173",
+    /^https:\/\/eghici-1zyb[a-z0-9-]*\.vercel\.app$/,
+  ],
 }));
 app.use(express.json());
 app.use("/api/auth", authRouter);
