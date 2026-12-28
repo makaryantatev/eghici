@@ -1,9 +1,9 @@
+import "dotenv/config";
+import { v2 as cloudinary } from "cloudinary";
 import express from "express";
 import cors from "cors";
 import { prisma } from "./prisma.js";
 import multer from "multer";
-import path from "path";
-import fs from "fs";
 import { validate } from "./middleware/validate.js";
 import { productSchema } from "./schemas/product.schema.js";
 import bcrypt from "bcryptjs";
@@ -17,26 +17,22 @@ import { authRouter } from "../src/routes/auth.routes.js";
 const JWT_SECRET = process.env.JWT_SECRET || "dev-secret-change-me";
 
 const app = express();
-// Նկարների ֆոլդեր (եթե չկա՝ ստեղծել)
-const uploadDir = process.env.VERCEL ? "/tmp/uploads" : path.resolve("uploads");
-fs.mkdirSync(uploadDir, { recursive: true });
-
-// Ինչպես պահել ֆայլը
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => cb(null, uploadDir),
-    filename: (req, file, cb) => {
-        const ext = path.extname(file.originalname);
-        const unique = Date.now() + "-" + Math.round(Math.random() * 1e9);
-        cb(null, unique + ext); // եզակի անուն, որ չկրկնվի
-    },
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME ?? "",
+    api_key: process.env.CLOUDINARY_API_KEY ?? "",
+    api_secret: process.env.CLOUDINARY_API_SECRET ?? "",
 });
+
+// Ֆայլը պահվում է հիշողության մեջ և ուղարկվում Cloudinary
 const upload = multer({
-    storage,
-    limits: { fileSize: 5 * 1024 * 1024 }, // առավելագույնը 5MB
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 4 * 1024 * 1024 }, // 4MB (Vercel-ը մեծը չի ընդունում)
+    fileFilter: (req, file, cb) => cb(null, file.mimetype.startsWith("image/")),
 });
 
 // Պահված նկարները հասանելի դարձնել browser-ին
-app.use("/uploads", express.static(uploadDir));
+
+
 app.use(cors({
   origin: ["http://localhost:5173", "https://eghici-1zyb-chi.vercel.app"],
 }));
@@ -129,9 +125,24 @@ app.post("/api/products", auth, requireAdmin, validate(productSchema), async (re
     }
 });
 app.post("/api/upload", auth, requireAdmin, upload.single("image"), (req, res) => {
-    if (!req.file) return res.status(400).json({ error: "Նկար չկա" });
-    const url = `http://localhost:4000/uploads/${req.file.filename}`;
-    res.json({ url });
+    if (!req.file) {
+        res.status(400).json({ error: "Նկար չկա" });
+        return;
+    }
+
+    const stream = cloudinary.uploader.upload_stream(
+        { folder: "eghici" },
+        (error, result) => {
+            if (error || !result) {
+                console.error(error);
+                res.status(500).json({ error: "Նկարը չհաջողվեց վերբեռնել" });
+                return;
+            }
+            res.json({ url: result.secure_url });
+        }
+    );
+
+    stream.end(req.file.buffer);
 });
 app.put("/api/products/:id", auth, requireAdmin, validate(productSchema), async (req, res) => {
     try {
