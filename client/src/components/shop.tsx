@@ -23,7 +23,7 @@ function App() {
 
     // 1) Ապրանքների բեռնում
     useEffect(() => {
-        fetch("http://localhost:4000/api/products")
+        fetch(`${import.meta.env.VITE_API_URL ?? "http://localhost:4000"}/api/products`)
             .then((res) => {
                 if (!res.ok) throw new Error("Չհաջողվեց բեռնել");
                 return res.json();

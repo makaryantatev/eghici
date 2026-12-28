@@ -9,7 +9,7 @@ interface VariantInput {
   stock: string;
 }
 
-const API = "http://localhost:4000/api/products";
+const API = `${import.meta.env.VITE_API_URL ?? "http://localhost:4000"}/api/products`;;
 
 // Թույլատրելի կատեգորիաները։ Նոր կատեգորիա ավելացնելու համար ավելացրեք այստեղ։
 const CATEGORIES = ["Մանկական", "Մեծական"];

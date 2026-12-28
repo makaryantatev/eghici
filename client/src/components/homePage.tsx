@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Product } from "../../types.ts";
 import "../assets/css/homePage.css";
-import landscape from "../assets/logo/IMG_9684.JPG";
-import heroImage from "../assets/logo/IMG_9683.JPG";
-import greenTexture from "../assets/logo/IMG_9684.JPG";
-import slateTexture from "../assets/logo/IMG_9681.JPG";
+import landscape from "../assets/logo/IMG_9684.jpg";
+import heroImage from "../assets/logo/IMG_9683.jpg";
+import greenTexture from "../assets/logo/IMG_9684.jpg";
+import slateTexture from "../assets/logo/IMG_9681.jpg";
 // Բոլոր տեքստերը և նկարների ճանապարհները մեկ տեղում են՝ հեշտ փոխելու համար։
 // Նկարները դրեք client/public/home/ թղթապանակում.
 // public-ի ֆայլերը հասանելի են /home/... հասցեով (օր. /home/hero.jpg)։
@@ -46,13 +46,13 @@ const CONTENT = {
 };
 
 // Գինը՝ զեղչը հաշվի առած (նույն տրամաբանությունը, ինչ խանութի էջում)
-function finalPrice(p: Product): number {
-    const price = Number(p.price);
-    if (p.showDiscount && p.discountPercent) {
-        return price - (price * Number(p.discountPercent)) / 100;
-    }
-    return price;
-}
+// function finalPrice(p: Product): number {
+//     const price = Number(p.price);
+//     if (p.showDiscount && p.discountPercent) {
+//         return price - (price * Number(p.discountPercent)) / 100;
+//     }
+//     return price;
+// }
 
 export default function HomePage() {
     const [newest, setNewest] = useState<Product | null>(null);
@@ -60,7 +60,7 @@ export default function HomePage() {
     // Կապույտ վահանակի նկարը՝ ամենանոր ապրանքն է (բազայից)։
     // Ադմինը նոր ապրանք ավելացնելիս այն ինքնուրույն փոխվում է։
     useEffect(() => {
-        fetch("http://localhost:4000/api/products")
+        fetch(`${import.meta.env.VITE_API_URL ?? "http://localhost:4000"}/api/products`)
             .then((res) => res.json())
             .then((data: Product[]) => {
                 if (data.length === 0) return;

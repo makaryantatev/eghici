@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import type { User } from "../../../lib/api.ts";
 import "../../assets/css/navbar.css";
