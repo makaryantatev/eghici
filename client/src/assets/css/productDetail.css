@@ -1,0 +1,100 @@
+/* ========== Ապրանքի էջ ========== */
+.detail {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--nav-space) 24px 60px;
+}
+
+.back {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 30px;
+  transition: background 0.25s, color 0.25s;
+}
+.back:hover { background: var(--dark); color: var(--cream); }
+
+.detail-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 56px;
+}
+
+.main-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 75vh;
+  object-fit: cover;
+  border-radius: 24px;
+  background: #e9e6e0;
+}
+
+.thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  overflow-x: auto;
+}
+.thumb {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 88px;
+  object-fit: cover;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  opacity: 0.65;
+  cursor: pointer;
+  transition: opacity 0.25s, border-color 0.25s;
+}
+.thumb:hover, .thumb.active { opacity: 1; }
+.thumb.active { border-color: var(--dark); }
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: var(--nav-space);
+}
+.name-prod {
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.full-desc { line-height: 1.7; color: #4a3b3e; }
+
+.cat {
+  order: -1;               /* կատեգորիան՝ անվան վերևում */
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.info .price {
+  margin: 0;
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
+}
+.info .price .now { font-size: 28px; }
+.info .price .old { font-size: 17px; }
+.detail .badge { position: static; }
+
+/* Գույներ և Չափեր */
+.info > p:not([class]) {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+@media (max-width: 800px) {
+  .detail { padding-left: 14px; padding-right: 14px; }
+  .detail-top { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .info { position: static; }
+}

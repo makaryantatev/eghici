@@ -1,0 +1,429 @@
+@import 'tailwindcss';
+
+/* ========== Ընդհանուր ========== */
+:root {
+  --dark: #320d14;
+  --accent: #752920;
+  --cream: #f4f3ef;
+  --muted: #8a7f7b;
+  --line: rgba(50, 13, 20, 0.12);
+  --nav-space: 120px; /* տեղ fixed navbar-ի համար */
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: "Noto Sans Armenian", system-ui, sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: var(--dark);
+}
+
+.status {
+  text-align: center;
+  padding-top: var(--nav-space);
+  font-size: 18px;
+}
+
+/* ========== Խանութ ========== */
+.shop {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--nav-space) 24px 60px;
+}
+
+.shop h1 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 28px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 40px 24px;
+}
+
+/* ========== Ապրանքի քարտ ========== */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 18px;
+  background: #e9e6e0;
+  transition: filter 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: translateY(-4px);
+  filter: brightness(0.96);
+  box-shadow: 0 18px 32px rgba(50, 13, 20, 0.16);
+}
+
+.card h2 {
+  margin: 14px 4px 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desc {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ========== Գին և կոճակներ ========== */
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 6px 4px 0;
+}
+
+.price .now {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.price .old {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* սիրտ + զամբյուղ՝ աջ կողմում */
+.price > div {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* զեղչի պիտակը՝ նկարի վերևի անկյունում */
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--dark);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: var(--dark);
+  color: var(--cream);
+}
+
+.icon-btn:active {
+  transform: scale(0.9);
+}
+
+/* ========== Հաղորդագրություն ========== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: var(--cream);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ========== Ապրանքի էջ ========== */
+.back {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 25px;
+}
+
+.detail {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--nav-space) 24px 60px;
+}
+
+.detail-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.gallery,
+.info {
+  flex: 1;
+  min-width: 280px;
+}
+
+.main-img {
+  width: 100%;
+  height: 70vh;
+  object-fit: cover;
+  border-radius: 18px;
+  background: #e9e6e0;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.thumb {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.thumb.active {
+  border-color: var(--dark);
+}
+
+.name-prod {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.cat {
+  color: var(--muted);
+}
+
+.variants {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #4a3b3e;
+}
+
+.full-desc {
+  line-height: 1.7;
+  color: #4a3b3e;
+}
+
+/* զեղչի պիտակը ապրանքի էջում մնում է գնի կողքին */
+.detail .badge {
+  position: static;
+}
+
+/* ========== Admin ========== */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: var(--nav-space) 16px 24px;
+}
+
+.admin-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.admin-form input,
+.admin-form textarea {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.check {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 6px !important;
+}
+
+.variant-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.add-btn,
+.submit-btn {
+  padding: 11px;
+  border: none;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.add-btn {
+  background: #e9e6e0;
+}
+
+.submit-btn {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.form-msg {
+  text-align: center;
+  font-weight: 700;
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+.admin-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.admin-item img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.admin-item span {
+  flex: 1;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.del-btn {
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.gallery-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gthumb {
+  position: relative;
+}
+
+.gthumb img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.gthumb button {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* ========== Հեռախոս ========== */
+@media (max-width: 600px) {
+  :root {
+    --nav-space: 100px;
+  }
+
+  .shop {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 10px;
+  }
+
+  .card img {
+    border-radius: 12px;
+  }
+
+  .card h2 {
+    font-size: 13px;
+  }
+
+  .price .now {
+    font-size: 15px;
+  }
+
+  .price > div {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .main-img {
+    height: 55vh;
+  }
+}
